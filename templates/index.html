@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Food Analyzer</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 600px; margin: 40px auto; padding: 20px; text-align: center; }
+        .upload-box { border: 2px dashed #007bff; padding: 20px; margin-bottom: 20px; border-radius: 8px; }
+        .btn { background-color: #007bff; color: white; border: none; padding: 12px 24px; font-size: 16px; border-radius: 6px; cursor: pointer; width: 100%; }
+        .result-box { margin-top: 30px; text-align: left; background: #f8f9fa; padding: 20px; border-radius: 8px; border: 1px solid #ddd; white-space: pre-line; }
+    </style>
+</head>
+<body>
+
+    <h2>🍽️ AI Food Analyzer</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        <div class="upload-box">
+            <input type="file" name="file" accept="image/*" required>
+        </div>
+        <button type="submit" class="btn">Upload & Analyze</button>
+    </form>
+
+    {% if result %}
+        <div class="result-box">
+            <h3>Analysis Result:</h3>
+            <p>{{ result }}</p>
+        </div>
+    {% endif %}
+
+    {% if result %}
+    <div class="summary-box">
+        {{ result | safe }}
+    </div>
+{% endif %}
+</body>
+</html>
